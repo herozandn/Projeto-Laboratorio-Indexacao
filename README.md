@@ -2,11 +2,11 @@
 
 Projeto da disciplina de **Estrutura de Dados 2**, feito em Java, de forma individual.
 
-## O que é o projeto
+## 1. O que é o projeto
 
 A ideia é guardar o **mesmo conjunto de registros** em três estruturas diferentes e ver como cada uma se comporta:
 
-- **Tabela Hash** (com encadeamento)
+- **Tabela Hash** (com encadeamento separado)
 - **Árvore Binária de Busca (BST)**
 - **Árvore AVL**
 
@@ -14,7 +14,102 @@ Todas foram implementadas por mim, sem usar `HashMap`, `TreeMap`, `TreeSet` etc.
 
 Além de implementar, o programa mede o que acontece em cada operação (inspeções, colisões, altura, rotações) para dar para comparar as estruturas nos experimentos.
 
-## Como compilar e executar
+**Importante:** o objetivo não é declarar uma estrutura como “a melhor”. A conclusão esperada é compreender que a escolha depende das operações predominantes, da forma de entrada dos dados e das garantias necessárias ao sistema.
+
+## 2. Objetivos do Projeto
+
+• implementar uma Tabela Hash, uma Árvore Binária de Busca e uma Árvore AVL;
+• armazenar os mesmos objetos nas três estruturas;
+• instrumentar as implementações para coletar métricas de comportamento;
+• analisar o efeito da ordem de inserção sobre BST e AVL;
+• comparar o comportamento das estruturas em busca exata e consulta por intervalo;
+• observar e explicar os resultados produzidos pelas diferentes formas de organização dos dados;
+• selecionar e defender uma estrutura adequada para diferentes padrões de uso.
+
+## 3. Dados Usados no Projeto
+
+### 3.1 Classe Registro
+Cada objeto armazenado será uma instância da classe Registro contendo os seguintes atributos:
+	• int *id* – identificador único e chave utilizada nos experimentos oficiais;
+	• String *nome* – nome sintético gerado automaticamente;
+	• String *categoria* – categoria sintética do registro;
+	• int *pontuacao* – valor numérico adicional pertencente ao registro.
+	
+Nos experimentos obrigatórios, Hash, BST e AVL utilizam o atributo *id* como chave. *Nome*, *categoria* e *pontuacao* fazem parte do objeto armazenado e tornam os registros mais próximos de dados reais, mas não alteram a regra de indexação das três estruturas.
+
+### 3.2 Classe GeradorDados
+Para uma mesma quantidade, os métodos dessa classe produzem exatamente os mesmos objetos Registro; o que muda é somente a ordem em que esses objetos aparecem no vetor devolvido. Serão utilizados os seguintes métodos:
+	• **GeradorDados.gerarCrescente(int quantidade)** – devolve os registros em ordem crescente de id;
+	• **GeradorDados.gerarDecrescente(int quantidade)** – devolve os mesmos registros em ordem decrescente de id;
+	• **GeradorDados.gerarAleatorio(int quantidade)** – devolve os mesmos registros em uma ordem pseudoaleatória.
+
+O gerador utiliza sementes fixas. Isso permite reproduzir os experimentos e comparar resultados obtidos em implementações diferentes. Exemplo conceitual: se o registro de id 3 possuir determinado nome, categoria e pontuação, esses mesmos valores aparecerão nos três métodos. Apenas a posição desse objeto no vetor poderá mudar.
+
+### 3.3 Classe MainExemplo
+Também é fornecida uma classe MainExemplo apenas para demonstrar como obter e percorrer os vetores produzidos pelo GeradorDados. Essa classe não implementa **Hash**, **BST** ou **AVL** e não representa a solução do projeto.
+
+## 4. Estruturas Obrigatórias
+
+As três estruturas armazenam objetos `Registro` e utilizar o atributo *id* como chave nos experimentos oficiais.
+
+### 4.1 Tabela Hash
+A Tabela Hash permite acesso aos registros por *id* e trata corretamente colisões. 
+
+**Operações mínimas**
+	• inserir registro;
+	• buscar registro por id;
+	• remover registro por id;
+	• verificar quantidade de registros armazenados;
+	• informar capacidade e fator de carga;
+	• contabilizar colisões;
+	• contabilizar quantas chaves foram inspecionadas durante uma busca.
+
+### 4.2 Árvore Binária de Busca – BST
+A BST organiza os registros de acordo com o *id*, respeitando a propriedade de árvore binária de busca.
+
+**Operações mínimas**
+	• inserir registro;
+	• buscar registro por id;
+	• remover registro por id;
+	• percorrer a árvore em ordem;
+	• calcular a altura da árvore;
+	• realizar consulta por intervalo de ids;
+	• contabilizar os nós visitados ou as comparações realizadas nas operações avaliadas.
+
+### 4.3 Árvore AVL
+A AVL oferece as mesmas operações fundamentais da BST, acrescentando o controle de altura e o rebalanceamento após inserções e remoções.
+
+**Operações mínimas**
+	• inserir registro;
+	• buscar registro por id;
+	• remover registro por id;
+	• percorrer a árvore em ordem;
+	• calcular a altura da árvore;
+	• realizar consulta por intervalo de ids;
+	• calcular ou consultar o fator de balanceamento quando necessário;
+	• executar corretamente rotações simples e duplas;
+	• contabilizar nós visitados/comparações e rotações realizadas.
+
+## 5. Instrumentação e Métricas
+
+Além de executar as operações, as estruturas registram informações que permitem analisar seu comportamento. Esses contadores fazem parte da implementação do projeto.
+
+### 5.1 Inspeções em operações de acesso
+Para tornar a comparação compreensível, é contabilizada a quantidade de chaves
+efetivamente examinadas durante uma busca ou consulta. Nas árvores, cada nó visitado conta como uma inspeção. Na Hash, cada entrada ou nó de cadeia cuja chave precise ser comparada conta como uma inspeção.
+
+### 5.2 Métricas específicas
+| Estrutura | Métricas                                      |
+| --------- | --------------------------------------------- |
+| Hash      | colisões, fator de carga, inspeções por busca |
+| BST       | altura, nós visitados / comparações           |
+| AVL       | altura, nós visitados / comparações, rotações |
+Os contadores são **zerados antes de cada execução** de experimento, para um não interferir no outro.
+
+### 5.3 Contagem das rotações
+Para padronização, cada rotação elementar à esquerda ou à direita contará como uma rotação. Portanto, uma rotação dupla será contabilizada como duas rotações elementares.
+
+## 6. Como compilar e executar
 
 Precisa do **JDK 25** instalado.
 
@@ -76,11 +171,11 @@ Ao executar o `Main`, aparece um menu no console com as opções:
 
 **Tabela Hash**
 
-- Função hash: [descrever, ex.: `id % capacidade`]
-- Capacidade: [valor e por que escolhi]
-- Colisões: tratadas com **encadeamento**, usando uma lista encadeada que eu mesmo implementei
-- Fator de carga: `quantidade de registros / capacidade`
-- Colisão contada quando: [descrever, ex.: ao inserir em um bucket que já tinha elemento]
+- Função hash: `Math.floorMod(id, capacidade)`
+- Capacidade: **2003**
+- Colisões: tratadas com **encadeamento**, usando uma lista encadeada que eu mesmo implementei.
+- Fator de carga: 1000 registros: 0,5; 5000 registros: 2,5; 10000 registros: 5.
+- Colisão contada quando: ao inserir em um bucket que já tinha elemento.
 
 **BST**
 
@@ -94,21 +189,11 @@ Ao executar o `Main`, aparece um menu no console com as opções:
 
 **Id duplicado**
 
-- Política usada nas três estruturas: [rejeitar a inserção / atualizar o registro]
-
-## Métricas coletadas
-
-|Estrutura|Métricas|
-|---|---|
-|Hash|colisões, fator de carga, inspeções por busca|
-|BST|altura, nós visitados / comparações|
-|AVL|altura, nós visitados / comparações, rotações|
-
-Os contadores são **zerados antes de cada execução** de experimento, para um não interferir no outro.
+- Política usada nas três estruturas: serão sobrescritos.
 
 ## Experimentos
 
-Todos usam o `GeradorDados` do professor e dão os mesmos registros para as três estruturas.
+Todos usam o `GeradorDados` e dão os mesmos registros para as três estruturas.
 
 |#|O que testa|Dados|
 |---|---|---|
@@ -135,4 +220,4 @@ Os resultados, as tabelas e a análise completa estão no **relatório técnico*
 
 - A Hash não mantém os dados ordenados. Por isso, na consulta por intervalo ela precisa olhar todas as entradas, e o resultado não sai em ordem crescente (não usei `Arrays.sort` para esconder isso).
 - [Algum bug ou limitação que você conhece]
-- Não tem interface gráfica nem leitura/gravação de arquivos, porque o projeto não pedia.
+- Não tem interface gráfica nem leitura/gravação de arquivos.
