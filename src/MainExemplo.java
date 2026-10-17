@@ -1,3 +1,5 @@
+import modelo.*;
+
 /**
  * Exemplo de uso do GeradorDados.
  *

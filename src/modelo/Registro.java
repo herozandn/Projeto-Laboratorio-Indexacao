@@ -1,3 +1,4 @@
+package modelo;
 /**
  * Representa um registro sintetico utilizado nos experimentos
  * da disciplina Estrutura de Dados 2.
