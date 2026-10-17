@@ -56,6 +56,7 @@ As três estruturas armazenam objetos `Registro` e utilizar o atributo *id* como
 A Tabela Hash permite acesso aos registros por *id* e trata corretamente colisões. 
 
 **Operações mínimas**
+
 	• inserir registro;
 	• buscar registro por id;
 	• remover registro por id;
@@ -68,6 +69,7 @@ A Tabela Hash permite acesso aos registros por *id* e trata corretamente colisõ
 A BST organiza os registros de acordo com o *id*, respeitando a propriedade de árvore binária de busca.
 
 **Operações mínimas**
+
 	• inserir registro;
 	• buscar registro por id;
 	• remover registro por id;
@@ -80,6 +82,7 @@ A BST organiza os registros de acordo com o *id*, respeitando a propriedade de �
 A AVL oferece as mesmas operações fundamentais da BST, acrescentando o controle de altura e o rebalanceamento após inserções e remoções.
 
 **Operações mínimas**
+
 	• inserir registro;
 	• buscar registro por id;
 	• remover registro por id;
