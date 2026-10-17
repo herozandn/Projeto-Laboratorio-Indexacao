@@ -36,5 +36,5 @@ public class TabelaHash {
         return tamanho/capacidade;
     }
 
-    private boolean resetarContadores(){}
+    private boolean resetarContadores(){:x:}
 }
