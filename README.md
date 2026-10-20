@@ -30,6 +30,7 @@ Além de implementar, o programa mede o que acontece em cada operação (inspeç
 
 ### 3.1 Classe Registro
 Cada objeto armazenado será uma instância da classe Registro contendo os seguintes atributos:
+
 	• int *id* – identificador único e chave utilizada nos experimentos oficiais;
 	• String *nome* – nome sintético gerado automaticamente;
 	• String *categoria* – categoria sintética do registro;
@@ -39,6 +40,7 @@ Nos experimentos obrigatórios, Hash, BST e AVL utilizam o atributo *id* como ch
 
 ### 3.2 Classe GeradorDados
 Para uma mesma quantidade, os métodos dessa classe produzem exatamente os mesmos objetos Registro; o que muda é somente a ordem em que esses objetos aparecem no vetor devolvido. Serão utilizados os seguintes métodos:
+
 	• **GeradorDados.gerarCrescente(int quantidade)** – devolve os registros em ordem crescente de id;
 	• **GeradorDados.gerarDecrescente(int quantidade)** – devolve os mesmos registros em ordem decrescente de id;
 	• **GeradorDados.gerarAleatorio(int quantidade)** – devolve os mesmos registros em uma ordem pseudoaleatória.
