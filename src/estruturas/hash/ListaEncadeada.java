@@ -24,10 +24,12 @@ public class ListaEncadeada {
 
     private No inicio;
     private int tamanho;
+    private int inspecoes;
 
     public ListaEncadeada() {
         this.inicio = null;
         this.tamanho = 0;
+        this.inspecoes = 0;
     }
 
     /**
@@ -60,6 +62,7 @@ public class ListaEncadeada {
 
     /**
      * Busca um registro na lista pelo id.
+     * Tratamento inspeções
      *
      * @param id Identificador do registro procurado.
      * @return O Registro encontrado, ou null se não estiver presente na lista.
@@ -67,7 +70,10 @@ public class ListaEncadeada {
     public Registro buscar(int id) {
         No atual = inicio;
 
+        // Reinicia o contador
+        resetarInspecoes();
         while (atual != null) {
+            inspecoes++;
             if (atual.registro.getId() == id) {
                 return atual.registro;
             }
@@ -142,6 +148,19 @@ public class ListaEncadeada {
      * @return Tamanho atual da lista.
      */
     public int getTamanho() {
-        return tamanho;
+        return this.tamanho;
+    }
+
+    /**
+     *
+     * @return a quantidade de inspeções
+     */
+    public int getInspecoes(){ return this.inspecoes;}
+
+    /**
+     * Reseta o contador das inspeções
+     */
+    private void resetarInspecoes(){
+        this.inspecoes=0;
     }
 }

@@ -6,6 +6,8 @@ public class TabelaHash {
     private final ListaEncadeada[] buckets;
     private final int capacidade; // total de registros na tabela
     private int tamanho;
+    private int totalColisoes;
+    private int totalInspecoes;
 
     public TabelaHash(int capacidade) {
         this.buckets = new ListaEncadeada[capacidade];
@@ -14,6 +16,8 @@ public class TabelaHash {
         }
         this.capacidade=capacidade;
         this.tamanho = 0;
+        this.totalColisoes = 0;
+        this.totalInspecoes = 0;
     }
 
     public boolean inserir(Registro registro){
@@ -35,6 +39,9 @@ public class TabelaHash {
 
         if(!atualizou){
             pos.inserir(registro);
+
+            //Colisão ocorre quando dados com ids diferentes caem no mesmo bucket
+            this.totalColisoes++;
             this.tamanho++;
         }
 
@@ -55,7 +62,11 @@ public class TabelaHash {
             return null;
         }
 
-        return pos.buscar(id);
+        Registro res = pos.buscar(id);
+
+        this.totalInspecoes+=pos.getInspecoes();
+
+        return res;
     }
 
     public boolean remover(int id){
@@ -97,7 +108,16 @@ public class TabelaHash {
         return (double)this.tamanho/this.capacidade;
     }
 
-    private void resetarContadores(){
-        // Implementado na Sprint 2
+    public void resetarContadores(){
+        this.totalColisoes=0;
+        this.totalInspecoes=0;
+    }
+
+    public int getTotalColisoes() {
+        return this.totalColisoes;
+    }
+
+    public int getTotalInspecoes(){
+        return this.totalInspecoes;
     }
 }
