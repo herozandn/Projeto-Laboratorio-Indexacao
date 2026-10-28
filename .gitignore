@@ -1,6 +1,8 @@
 # diretórios
 .idea/
 docs/
+out/
+test/
 
 # arquivos
 AGY.md
