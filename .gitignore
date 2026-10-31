@@ -1,8 +1,10 @@
 # diretórios
 .idea/
 docs/
+out/
+test/
 
 # arquivos
 AGY.md
 projetoLabIndex.iml
-Kanban ED2 – Hash × BST × AVL.html
+Kanban*.html
