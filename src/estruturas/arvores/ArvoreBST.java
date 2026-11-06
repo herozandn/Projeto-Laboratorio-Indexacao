@@ -1,6 +1,6 @@
 package estruturas.arvores;
+import estruturas.hash.ListaEncadeada;
 import modelo.Registro;
-
 import static java.lang.System.out;
 
 public class ArvoreBST {
@@ -21,12 +21,14 @@ public class ArvoreBST {
     private int tamanho;
     private int totalNosVisitados;
     private int nosVisitados;
+    private boolean elementoRemovido;
 
     public ArvoreBST() {
         this.raiz = null;
         this.tamanho = 0;
         this.nosVisitados = 0;
         this.totalNosVisitados = 0;
+        this.elementoRemovido = false;
     }
 
     public void inserir(Registro registro) {
@@ -83,6 +85,10 @@ public class ArvoreBST {
         return null;
     }
 
+    public int altura(){
+        return alturaRec(this.raiz);
+    }
+
     private int alturaRec(No atual){
         if(atual==null){
             return -1;
@@ -94,30 +100,61 @@ public class ArvoreBST {
 
     }
 
-    public int altura(){
-        return alturaRec(this.raiz);
-    }
+    public boolean remover(final int id){
+        this.elementoRemovido = false;
+        this.raiz = removerRec(this.raiz, id);
 
-    public boolean remover(int id) {
-        // Sprint 3
+        if(elementoRemovido) {
+            this.tamanho--;
+            return true;
+        }
         return false;
     }
 
-    public int getTotalNosVisitados(){
-        return this.totalNosVisitados;
-    }
+    private No removerRec(No atual, final int id) {
 
-    public int getNosVisitados(){
-        return this.nosVisitados;
-    }
+        if(atual==null){
+            return null;
+        }
 
-    public int getTamanho(){
-        return this.tamanho;
+        if(id<atual.registro.getId()){
+            atual.esquerdo = removerRec(atual.esquerdo, id);
+            return atual;
+        }
+        else if(id>atual.registro.getId()){
+            atual.direito = removerRec(atual.direito, id);
+            return atual;
+        }
+
+        else{
+            this.elementoRemovido = true;
+            if(atual.esquerdo==null){
+                return atual.direito;
+            }
+            else if(atual.direito==null) {
+                return atual.esquerdo;
+            }
+            else{
+                No aux = atual.direito;
+                while(aux.esquerdo!=null){
+                    aux = aux.esquerdo;
+                }
+
+                atual.registro = aux.registro;
+                atual.direito = removerRec(atual.direito, aux.registro.getId());
+            }
+        }
+        return atual;
     }
 
     public void resetarContadores(){
         this.nosVisitados = 0;
         this.totalNosVisitados = 0;
+    }
+
+    public void imprimirEmOrdem(){
+        emOrdem(this.raiz);
+        out.println();
     }
 
     // =========================
@@ -132,8 +169,40 @@ public class ArvoreBST {
         emOrdem(no.direito);
     }
 
-    public void imprimirEmOrdem(){
-        emOrdem(this.raiz);
-        out.println();
+    public ListaEncadeada buscarIntervalo(int min, int max){
+        ListaEncadeada nos = new ListaEncadeada();
+        if(min>max) return nos;
+        this.nosVisitados = 0;
+        consultarIntervalo(this.raiz, min, max, nos);
+        this.totalNosVisitados += this.nosVisitados;
+        return nos;
+
+    }
+
+    private void consultarIntervalo(No atual, final int min, final int max, ListaEncadeada nos){
+        if(atual==null) return;
+        this.nosVisitados++;
+
+        if(atual.registro.getId() < max){
+            consultarIntervalo(atual.direito, min, max, nos);
+        }
+        if(atual.registro.getId()>=min && atual.registro.getId()<=max){
+            nos.inserir(atual.registro);
+        }
+        if(atual.registro.getId() > min){
+            consultarIntervalo(atual.esquerdo, min, max, nos);
+        }
+    }
+
+    public int getTotalNosVisitados(){
+        return this.totalNosVisitados;
+    }
+
+    public int getNosVisitados(){
+        return this.nosVisitados;
+    }
+
+    public int getTamanho(){
+        return this.tamanho;
     }
 }
