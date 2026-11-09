@@ -1,5 +1,4 @@
 package estruturas.arvores;
-import estruturas.hash.ListaEncadeada;
 import modelo.Registro;
 import static java.lang.System.out;
 
@@ -24,6 +23,8 @@ public class ArvoreAVL {
     private int rotacoes;
     private int totalRotacoes;
     private boolean elementoRemovido;
+    private int nosVisitados;
+    private int totalNosVisitados;
 
     public ArvoreAVL(){
         this.raiz = null;
@@ -31,6 +32,8 @@ public class ArvoreAVL {
         this.rotacoes = 0;
         this.totalRotacoes = 0;
         this.elementoRemovido = false;
+        this.nosVisitados = 0;
+        this.totalNosVisitados = 0;
     }
 
     /**
@@ -253,6 +256,59 @@ public class ArvoreAVL {
     }
 
     /**
+     * Função de busca de nó
+     * @param id do nó a ser buscado
+     * @return registro com id correspondente
+     */
+    public Registro buscar(int id) {
+
+        if(id<0) {
+            return null;
+        }
+
+        this.nosVisitados = 0;
+        No atual = this.raiz;
+
+        while(atual!=null){
+            this.nosVisitados++;
+            if(atual.registro.getId()>id){
+                atual = atual.esquerdo;
+            }
+            else if(atual.registro.getId()<id){
+                atual = atual.direito;
+            }
+            else{
+                this.totalNosVisitados += getNosVisitados();
+                return atual.registro;
+            }
+        }
+
+        this.totalNosVisitados += getNosVisitados();
+        return null;
+    }
+
+
+    /**
+     * Função de percurso em ordem
+     */
+    public void imprimirEmOrdem(){
+        emOrdem(this.raiz);
+        out.println();
+    }
+
+    // =========================
+    // Esquerda > Raiz > Direita
+    // =========================
+    private void emOrdem(No no){
+        if(no==null){
+            return;
+        }
+        emOrdem(no.esquerdo);
+        out.println(no.registro);
+        emOrdem(no.direito);
+    }
+
+    /**
      * Método auxiliar de atualizar altura
      */
     private void atualizarAltura(No no) {
@@ -277,10 +333,15 @@ public class ArvoreAVL {
         return this.totalRotacoes;
     }
 
+    public int getNosVisitados(){ return this.nosVisitados;}
+
+    public int getTotalNosVisitados(){ return this.totalNosVisitados;}
+
     public void resetarContadores(){
         this.rotacoes = 0;
         this.totalRotacoes = 0;
+        this.nosVisitados = 0;
+        this.totalNosVisitados = 0;
     }
 
 }
-
