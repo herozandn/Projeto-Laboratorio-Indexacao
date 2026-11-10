@@ -1,4 +1,5 @@
 package estruturas.arvores;
+import estruturas.hash.ListaEncadeada;
 import modelo.Registro;
 import static java.lang.System.out;
 
@@ -308,6 +309,31 @@ public class ArvoreAVL {
         emOrdem(no.direito);
     }
 
+    public ListaEncadeada buscarIntervalo(int min, int max){
+        ListaEncadeada nos = new ListaEncadeada();
+        if(min>max) return nos;
+        this.nosVisitados = 0;
+        consultarIntervalo(this.raiz, min, max, nos);
+        this.totalNosVisitados += this.nosVisitados;
+        return nos;
+
+    }
+
+    private void consultarIntervalo(No atual, final int min, final int max, ListaEncadeada nos){
+        if(atual==null) return;
+        this.nosVisitados++;
+
+        if(atual.registro.getId() < max){
+            consultarIntervalo(atual.direito, min, max, nos);
+        }
+        if(atual.registro.getId()>=min && atual.registro.getId()<=max){
+            nos.inserir(atual.registro);
+        }
+        if(atual.registro.getId() > min){
+            consultarIntervalo(atual.esquerdo, min, max, nos);
+        }
+    }
+
     /**
      * Método auxiliar de atualizar altura
      */
@@ -315,6 +341,49 @@ public class ArvoreAVL {
         if (no != null) {
             no.altura = Math.max(altura(no.esquerdo), altura(no.direito)) + 1;
         }
+    }
+
+    public Registro getRaiz() {
+        return this.raiz != null ? this.raiz.registro : null;
+    }
+
+    /**
+     * Valida recursivamente as propriedades e invariantes fundamentais da árvore AVL:
+     * 1. Propriedade de busca binária (BST): subárvore esquerda < nó < subárvore direita.
+     * 2. Recálculo correto da altura em cada nó: no.altura == max(altEsq, altDir) + 1.
+     * 3. Invariante de balanceamento AVL: fator de balanceamento em [-1, 1].
+     *
+     * @return true se todos os nós respeitarem os invariantes; false caso contrário.
+     */
+    public boolean validarEstruturaAVL() {
+        return validarEstruturaRec(this.raiz, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private boolean validarEstruturaRec(No no, long min, long max) {
+        if (no == null) {
+            return true;
+        }
+
+        long id = no.registro.getId();
+        if (id <= min || id >= max) {
+            return false;
+        }
+
+        int altEsq = altura(no.esquerdo);
+        int altDir = altura(no.direito);
+        int altEsperada = Math.max(altEsq, altDir) + 1;
+
+        if (no.altura != altEsperada) {
+            return false;
+        }
+
+        int fb = altEsq - altDir;
+        if (fb < -1 || fb > 1) {
+            return false;
+        }
+
+        return validarEstruturaRec(no.esquerdo, min, id) &&
+               validarEstruturaRec(no.direito, id, max);
     }
 
     public int getTamanho(){
