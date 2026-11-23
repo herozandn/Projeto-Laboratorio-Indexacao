@@ -3,6 +3,14 @@ import estruturas.hash.ListaEncadeada;
 import modelo.Registro;
 import static java.lang.System.out;
 
+/*
+3. A ordem do resultado da consulta por intervalo. O percurso visita a direita primeiro, depois o nó,
+depois a esquerda, então os ids chegam em ordem decrescente. O resultado final depende de a ListaEncadeada.inserir
+colocar no início ou no fim da cadeia. O Exp. 3 pede que você registre se a estrutura fornece os resultados
+naturalmente em ordem crescente, então escolha de propósito. Se a lista inserir no início, a saída fica
+crescente. Outro detalhe: se a inserir da lista confere duplicados percorrendo a cadeia, cada inserção custa
+o tamanho atual da lista, o que é lento para ~2.000 resultados, mas ainda aceitável.
+*/
 public class ArvoreBST {
 
     private static class No {
@@ -59,11 +67,6 @@ public class ArvoreBST {
     }
 
     public Registro buscar(int id) {
-
-        if(id<0){
-            return null;
-        }
-
         this.nosVisitados = 0;
         No atual = this.raiz;
 

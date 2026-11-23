@@ -164,12 +164,13 @@ public class ArvoreAVL {
      * Função pública de inserção de nó
      * @param registro a ser inserido
      */
-    public void inserir(Registro registro){
+    public boolean inserir(Registro registro){
         if(registro == null){
-            return;
+            return false;
         }
         this.rotacoes = 0;
         this.raiz = inserirRec(this.raiz, registro);
+        return true;
     }
 
     /**
@@ -262,11 +263,6 @@ public class ArvoreAVL {
      * @return registro com id correspondente
      */
     public Registro buscar(int id) {
-
-        if(id<0) {
-            return null;
-        }
-
         this.nosVisitados = 0;
         No atual = this.raiz;
 

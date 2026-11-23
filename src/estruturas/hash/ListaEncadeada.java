@@ -163,4 +163,17 @@ public class ListaEncadeada {
     private void resetarInspecoes(){
         this.inspecoes=0;
     }
+
+    public int consultarIntervalo(ListaEncadeada destino, final int min, final int max){
+        resetarInspecoes();
+        No atual = inicio;
+        while(atual!=null){
+            if(atual.registro.getId()>=min && atual.registro.getId()<=max){
+                destino.inserir(atual.registro);
+            }
+            this.inspecoes += 1;
+            atual = atual.proximo;
+        }
+        return getInspecoes();
+    }
 }
