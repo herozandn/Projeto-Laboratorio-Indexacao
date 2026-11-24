@@ -2,6 +2,7 @@ package experimentos;
 
 import estruturas.arvores.ArvoreAVL;
 import estruturas.arvores.ArvoreBST;
+import estruturas.hash.ListaEncadeada;
 import estruturas.hash.TabelaHash;
 import modelo.GeradorDados;
 import modelo.Registro;
@@ -10,6 +11,7 @@ import java.util.Random;
 public class ExecutadorExperimentos {
 
     public static class ResultadoBusca{
+        public int totalBuscas;
         public int tamanhoBase;
         public double mediaHash;
         public int maxHash;
@@ -17,11 +19,18 @@ public class ExecutadorExperimentos {
         public int maxBst;
         public double mediaAvl;
         public int maxAvl;
+        int colisoesHash;
+        double fatorCargaHash;
+        int alturaBst;
+        int alturaAvl;
 
         public ResultadoBusca(int tamanhoBase,
                        double mediaHash, int maxHash,
                        double mediaBst, int maxBst,
-                       double mediaAvl, int maxAvl){
+                       double mediaAvl, int maxAvl,
+                       int colisoesHash, double fatorCargaHash,
+                       int alturaBst, int alturaAvl){
+            this.totalBuscas = 1000;
             this.tamanhoBase = tamanhoBase;
             this.mediaHash = mediaHash;
             this.maxHash = maxHash;
@@ -29,6 +38,53 @@ public class ExecutadorExperimentos {
             this.maxBst = maxBst;
             this.mediaAvl = mediaAvl;
             this.maxAvl = maxAvl;
+            this.colisoesHash = colisoesHash;
+            this.fatorCargaHash = fatorCargaHash;
+            this.alturaBst = alturaBst;
+            this.alturaAvl = alturaAvl;
+        }
+    }
+
+    public static class ResultadoExperimento2 {
+        public String ordem;
+        public int alturaBst;
+        public int comparacoesBst;
+        public int alturaAvl;
+        public int comparacoesAvl;
+        public int rotacoesAvl;
+
+        public ResultadoExperimento2(String ordem,
+                                     int alturaBst, int comparacoesBst,
+                                     int alturaAvl, int comparacoesAvl, int rotacoesAvl) {
+            this.ordem = ordem;
+            this.alturaBst = alturaBst;
+            this.comparacoesBst = comparacoesBst;
+            this.alturaAvl = alturaAvl;
+            this.comparacoesAvl = comparacoesAvl;
+            this.rotacoesAvl = rotacoesAvl;
+        }
+    }
+
+    public static class ResultadoExperimento3 {
+        public int tamanhoHash;
+        public int tamanhoBst;
+        public int tamanhoAvl;
+        public int inspecaoHash;
+        public int nosVisitadosBst;
+        public int nosVisitadosAvl;
+
+        public ResultadoExperimento3(int tamanhoHash,
+                                     int tamanhoBst,
+                                     int tamanhoAvl,
+                                     int inspecaoHash,
+                                     int nosVisitadosBst,
+                                     int nosVisitadosAvl) {
+            this.tamanhoHash = tamanhoHash;
+            this.tamanhoBst = tamanhoBst;
+            this.tamanhoAvl = tamanhoAvl;
+            this.inspecaoHash = inspecaoHash;
+            this.nosVisitadosBst = nosVisitadosBst;
+            this.nosVisitadosAvl = nosVisitadosAvl;
         }
     }
 
@@ -40,7 +96,21 @@ public class ExecutadorExperimentos {
         TabelaHash hash = new TabelaHash(5003);
         ArvoreBST bst = new ArvoreBST();
         ArvoreAVL avl = new ArvoreAVL();
-        carregarEstruturas(dados, hash, bst, avl);
+
+        for (Registro dado : dados) {
+            hash.inserir(dado);
+            bst.inserir(dado);
+            avl.inserir(dado);
+        }
+
+        int colisoesHash = hash.getTotalColisoes();
+        double fatorCargaHash = hash.getFatorCarga();
+        int alturaBst = bst.getAltura();
+        int alturaAvl = avl.getAltura();
+
+        hash.resetarContadores();
+        bst.resetarContadores();
+        avl.resetarContadores();
 
         // Gerar bateria de busca
         int[] chaves = gerarChavesBusca(dados, 800, 200, 45L);
@@ -68,7 +138,56 @@ public class ExecutadorExperimentos {
         double mediaBst = (double) bst.getTotalNosVisitados() / chaves.length;
         double mediaAvl = (double) avl.getTotalNosVisitados() / chaves.length;
 
-        return new ResultadoBusca(tamanhoBase, mediaHash, maxHash, mediaBst, maxBst, mediaAvl, maxAvl);
+        return new ResultadoBusca(tamanhoBase,
+                mediaHash, maxHash,
+                mediaBst, maxBst,
+                mediaAvl, maxAvl,
+                colisoesHash, fatorCargaHash,
+                alturaBst, alturaAvl);
+    }
+
+    public ResultadoExperimento2 executarCenarioExp2(String ordem, Registro[] dados){
+        // Carregar árvores
+        ArvoreBST bst = new ArvoreBST();
+        ArvoreAVL avl = new ArvoreAVL();
+
+        // Inserir dados
+        for (Registro dado : dados) {
+            bst.inserir(dado);
+            avl.inserir(dado);
+        }
+
+        return new ResultadoExperimento2(
+                ordem,
+                bst.getAltura(),
+                bst.getComparacoesInsercao(),
+                avl.getAltura(),
+                avl.getComparacoesInsercao(),
+                avl.getTotalRotacoes()
+        );
+    }
+
+    public ResultadoExperimento3 executarCenarioExp3(int min, int max) {
+        // Instanciar estruturas e dados
+        Registro[] dados = GeradorDados.gerarAleatorio(10000);
+        TabelaHash hash = new TabelaHash(5003);
+        ArvoreBST bst = new ArvoreBST();
+        ArvoreAVL avl = new ArvoreAVL();
+        carregarEstruturas(dados, hash, bst, avl);
+
+        // Busca por intervalo
+        ListaEncadeada buscaHash = hash.buscarIntervalo(min, max);
+        ListaEncadeada buscaBst = bst.buscarIntervalo(min, max);
+        ListaEncadeada buscaAvl = avl.buscarIntervalo(min, max);
+
+        return new ResultadoExperimento3(
+                buscaHash.getTamanho(),
+                buscaBst.getTamanho(),
+                buscaAvl.getTamanho(),
+                hash.getInspecoesUltimaBusca(),
+                bst.getNosVisitados(),
+                avl.getNosVisitados()
+        );
     }
 
     public void executarExperimento1(){
@@ -76,8 +195,18 @@ public class ExecutadorExperimentos {
         exibirTabelaResultados(r);
     }
 
-    public void executarExperimento2(){}
-    public void executarExperimento3(){}
+    public void executarExperimento2(){
+        ResultadoExperimento2 aleatorio = executarCenarioExp2("Aleatoria", GeradorDados.gerarAleatorio(1000));
+        ResultadoExperimento2 crescente = executarCenarioExp2("Crescente", GeradorDados.gerarCrescente(1000));
+        ResultadoExperimento2 decrescente = executarCenarioExp2("Decrescente", GeradorDados.gerarDecrescente(1000));
+
+        exibirTabelaExperimento2(aleatorio, crescente, decrescente);
+    }
+
+    public void executarExperimento3(){
+        ResultadoExperimento3 r = executarCenarioExp3(4000, 6000);
+        exibirTabelaExperimento3(r);
+    }
 
     public void executarExperimento4(){
         ResultadoBusca r1k = executarBateria(1000);
@@ -133,11 +262,16 @@ public class ExecutadorExperimentos {
     }
 
     private void exibirTabelaResultados(ResultadoBusca r) {
-
         System.out.println("\n======================================================================");
         System.out.println("            EXPERIMENTO 1: Busca Exata (10.000 registros)");
-        System.out.println("     Bateria: 1.000 buscas (800 existentes + 200 inexistentes)");
         System.out.println("======================================================================");
+        System.out.println("Metricas Estruturais da Carga:");
+        System.out.printf("  * Tabela Hash: Fator de Carga = %.2f | Colisoes = %d%n", r.fatorCargaHash, r.colisoesHash);
+        System.out.printf("  * Arvore BST : Altura = %d%n", r.alturaBst);
+        System.out.printf("  * Arvore AVL : Altura = %d%n", r.alturaAvl);
+        System.out.println("----------------------------------------------------------------------");
+        System.out.printf("Bateria: %d buscas realizadas (800 existentes + 200 inexistentes)%n", r.totalBuscas);
+        System.out.println("----------------------------------------------------------------------");
         System.out.printf("%-18s %-35s %-12s%n", "Estrutura", "Custo Medio (visitas/inspecoes)", "Pior Caso");
         System.out.println("----------------------------------------------------------------------");
         System.out.printf("%-18s %-35.2f %-12d%n", "Tabela Hash", r.mediaHash, r.maxHash);
@@ -173,5 +307,42 @@ public class ExecutadorExperimentos {
                 r1k.maxAvl,   r5k.maxAvl,   r10k.maxAvl);
 
         System.out.println("========================================================================================\n");
+    }
+
+    private void exibirTabelaExperimento2(ResultadoExperimento2 rAleatorio,
+                                          ResultadoExperimento2 rCrescente,
+                                          ResultadoExperimento2 rDecrescente) {
+
+        System.out.println("\n====================================================================================================");
+        System.out.println("                    EXPERIMENTO 2: Efeito da Ordem de Insercao (1.000 registros)");
+        System.out.println("====================================================================================================");
+        System.out.printf("%-16s %-12s %-12s %-18s %-18s %-14s%n",
+                "Ordem Insercao", "Altura BST", "Altura AVL", "Comparacoes BST", "Comparacoes AVL", "Rotacoes AVL");
+        System.out.println("----------------------------------------------------------------------------------------------------");
+
+        exibirLinhaExp2(rAleatorio);
+        exibirLinhaExp2(rCrescente);
+        exibirLinhaExp2(rDecrescente);
+
+        System.out.println("====================================================================================================\n");
+    }
+
+    private void exibirLinhaExp2(ResultadoExperimento2 r) {
+        System.out.printf("%-16s %-12d %-12d %-18d %-18d %-14d%n",
+                r.ordem, r.alturaBst, r.alturaAvl, r.comparacoesBst, r.comparacoesAvl, r.rotacoesAvl);
+
+    }
+
+    private void exibirTabelaExperimento3(ResultadoExperimento3 r) {
+        System.out.println("\n======================================================================");
+        System.out.println("      EXPERIMENTO 3: Consulta por Intervalo [4.000 a 6.000]");
+        System.out.println("         Base: 10.000 registros (GeradorDados.gerarAleatorio)");
+        System.out.println("======================================================================");
+        System.out.printf("%-18s %-25s %-25s%n", "Estrutura", "Registros Encontrados", "Esforco (visitas/inspecoes)");
+        System.out.println("----------------------------------------------------------------------");
+        System.out.printf("%-18s %-25d %-25d%n", "Tabela Hash", r.tamanhoHash, r.inspecaoHash);
+        System.out.printf("%-18s %-25d %-25d%n", "Arvore BST",  r.tamanhoBst,  r.nosVisitadosBst);
+        System.out.printf("%-18s %-25d %-25d%n", "Arvore AVL",  r.tamanhoAvl,  r.nosVisitadosAvl);
+        System.out.println("======================================================================\n");
     }
 }

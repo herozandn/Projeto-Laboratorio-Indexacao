@@ -26,6 +26,7 @@ public class ArvoreAVL {
     private boolean elementoRemovido;
     private int nosVisitados;
     private int totalNosVisitados;
+    private int comparacoesInsercao;
 
     public ArvoreAVL(){
         this.raiz = null;
@@ -35,6 +36,7 @@ public class ArvoreAVL {
         this.elementoRemovido = false;
         this.nosVisitados = 0;
         this.totalNosVisitados = 0;
+        this.comparacoesInsercao = 0;
     }
 
     /**
@@ -184,6 +186,8 @@ public class ArvoreAVL {
             atualizarAltura(novoNo);
             return novoNo;
         }
+
+        this.comparacoesInsercao++;
 
         // Procura a posição de inserção
         if(registro.getId() < no.registro.getId()){
@@ -402,11 +406,14 @@ public class ArvoreAVL {
 
     public int getTotalNosVisitados(){ return this.totalNosVisitados;}
 
+    public int getComparacoesInsercao(){ return this.comparacoesInsercao;}
+
     public void resetarContadores(){
         this.rotacoes = 0;
         this.totalRotacoes = 0;
         this.nosVisitados = 0;
         this.totalNosVisitados = 0;
+        this.comparacoesInsercao = 0;
     }
 
 }

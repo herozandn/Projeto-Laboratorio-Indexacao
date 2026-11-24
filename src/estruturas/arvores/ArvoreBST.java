@@ -30,6 +30,7 @@ public class ArvoreBST {
     private int totalNosVisitados;
     private int nosVisitados;
     private boolean elementoRemovido;
+    private int comparacoesInsercao;
 
     public ArvoreBST() {
         this.raiz = null;
@@ -37,6 +38,7 @@ public class ArvoreBST {
         this.nosVisitados = 0;
         this.totalNosVisitados = 0;
         this.elementoRemovido = false;
+        this.comparacoesInsercao = 0;
     }
 
     public void inserir(Registro registro) {
@@ -52,6 +54,8 @@ public class ArvoreBST {
             this.tamanho++;
             return new No(registro);
         }
+
+        this.comparacoesInsercao++;
 
         if(registro.getId()<atual.registro.getId()){
             atual.esquerdo = inserirRec(atual.esquerdo, registro);
@@ -91,6 +95,8 @@ public class ArvoreBST {
     public int altura(){
         return alturaRec(this.raiz);
     }
+
+    public int getAltura(){ return altura();}
 
     private int alturaRec(No atual){
         if(atual==null){
@@ -153,6 +159,7 @@ public class ArvoreBST {
     public void resetarContadores(){
         this.nosVisitados = 0;
         this.totalNosVisitados = 0;
+        this.comparacoesInsercao = 0;
     }
 
     public void imprimirEmOrdem(){
@@ -208,4 +215,6 @@ public class ArvoreBST {
     public int getTamanho(){
         return this.tamanho;
     }
+
+    public int getComparacoesInsercao(){ return this.comparacoesInsercao;}
 }
