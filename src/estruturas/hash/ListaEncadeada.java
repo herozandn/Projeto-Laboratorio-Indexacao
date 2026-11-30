@@ -176,4 +176,21 @@ public class ListaEncadeada {
         }
         return getInspecoes();
     }
+
+    @Override
+    public String toString() {
+        if (estaVazio()) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder();
+        No atual = inicio;
+        while (atual != null) {
+            sb.append(atual.registro.toString());
+            if (atual.proximo != null) {
+                sb.append("\n");
+            }
+            atual = atual.proximo;
+        }
+        return sb.toString();
+    }
 }
