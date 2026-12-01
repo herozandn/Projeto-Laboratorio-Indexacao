@@ -177,6 +177,25 @@ public class ListaEncadeada {
         return getInspecoes();
     }
 
+    /**
+     * Verifica se os registros da lista estao em ordem estritamente crescente de ID.
+     *
+     * @return true se a lista tiver 0 ou 1 elemento, ou se cada ID for maior que o anterior.
+     */
+    public boolean estaEmOrdemCrescente() {
+        if (inicio == null || inicio.proximo == null) {
+            return true;
+        }
+        No atual = inicio;
+        while (atual.proximo != null) {
+            if (atual.proximo.registro.getId() <= atual.registro.getId()) {
+                return false;
+            }
+            atual = atual.proximo;
+        }
+        return true;
+    }
+
     @Override
     public String toString() {
         if (estaVazio()) {

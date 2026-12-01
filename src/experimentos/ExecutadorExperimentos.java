@@ -72,19 +72,28 @@ public class ExecutadorExperimentos {
         public int inspecaoHash;
         public int nosVisitadosBst;
         public int nosVisitadosAvl;
+        public boolean ordemCrescenteHash;
+        public boolean ordemCrescenteBst;
+        public boolean ordemCrescenteAvl;
 
         public ResultadoExperimento3(int tamanhoHash,
                                      int tamanhoBst,
                                      int tamanhoAvl,
                                      int inspecaoHash,
                                      int nosVisitadosBst,
-                                     int nosVisitadosAvl) {
+                                     int nosVisitadosAvl,
+                                     boolean ordemCrescenteHash,
+                                     boolean ordemCrescenteBst,
+                                     boolean ordemCrescenteAvl) {
             this.tamanhoHash = tamanhoHash;
             this.tamanhoBst = tamanhoBst;
             this.tamanhoAvl = tamanhoAvl;
             this.inspecaoHash = inspecaoHash;
             this.nosVisitadosBst = nosVisitadosBst;
             this.nosVisitadosAvl = nosVisitadosAvl;
+            this.ordemCrescenteHash = ordemCrescenteHash;
+            this.ordemCrescenteBst = ordemCrescenteBst;
+            this.ordemCrescenteAvl = ordemCrescenteAvl;
         }
     }
 
@@ -186,7 +195,10 @@ public class ExecutadorExperimentos {
                 buscaAvl.getTamanho(),
                 hash.getInspecoesUltimaBusca(),
                 bst.getNosVisitados(),
-                avl.getNosVisitados()
+                avl.getNosVisitados(),
+                buscaHash.estaEmOrdemCrescente(),
+                buscaBst.estaEmOrdemCrescente(),
+                buscaAvl.estaEmOrdemCrescente()
         );
     }
 
@@ -346,15 +358,15 @@ public class ExecutadorExperimentos {
     }
 
     private void exibirTabelaExperimento3(ResultadoExperimento3 r) {
-        System.out.println("\n======================================================================");
-        System.out.println("      EXPERIMENTO 3: Consulta por Intervalo [4.000 a 6.000]");
-        System.out.println("         Base: 10.000 registros (GeradorDados.gerarAleatorio)");
-        System.out.println("======================================================================");
-        System.out.printf("%-18s %-25s %-25s%n", "Estrutura", "Registros Encontrados", "Esforco (visitas/inspecoes)");
-        System.out.println("----------------------------------------------------------------------");
-        System.out.printf("%-18s %-25d %-25d%n", "Tabela Hash", r.tamanhoHash, r.inspecaoHash);
-        System.out.printf("%-18s %-25d %-25d%n", "Arvore BST",  r.tamanhoBst,  r.nosVisitadosBst);
-        System.out.printf("%-18s %-25d %-25d%n", "Arvore AVL",  r.tamanhoAvl,  r.nosVisitadosAvl);
-        System.out.println("======================================================================\n");
+        System.out.println("\n===========================================================================================");
+        System.out.println("            EXPERIMENTO 3: Consulta por Intervalo [4.000 a 6.000]");
+        System.out.println("               Base: 10.000 registros (GeradorDados.gerarAleatorio)");
+        System.out.println("===========================================================================================");
+        System.out.printf("%-18s %-25s %-30s %-18s%n", "Estrutura", "Registros Encontrados", "Esforco (visitas/inspecoes)", "Ordem Crescente?");
+        System.out.println("-------------------------------------------------------------------------------------------");
+        System.out.printf("%-18s %-25d %-30d %-18s%n", "Tabela Hash", r.tamanhoHash, r.inspecaoHash, r.ordemCrescenteHash ? "Sim" : "Nao");
+        System.out.printf("%-18s %-25d %-30d %-18s%n", "Arvore BST",  r.tamanhoBst,  r.nosVisitadosBst, r.ordemCrescenteBst ? "Sim" : "Nao");
+        System.out.printf("%-18s %-25d %-30d %-18s%n", "Arvore AVL",  r.tamanhoAvl,  r.nosVisitadosAvl, r.ordemCrescenteAvl ? "Sim" : "Nao");
+        System.out.println("===========================================================================================\n");
     }
 }
