@@ -19,10 +19,10 @@ public class ExecutadorExperimentos {
         public int maxBst;
         public double mediaAvl;
         public int maxAvl;
-        int colisoesHash;
-        double fatorCargaHash;
-        int alturaBst;
-        int alturaAvl;
+        public int colisoesHash;
+        public double fatorCargaHash;
+        public int alturaBst;
+        public int alturaAvl;
 
         public ResultadoBusca(int tamanhoBase,
                        double mediaHash, int maxHash,
@@ -286,6 +286,18 @@ public class ExecutadorExperimentos {
         System.out.println("                 EXPERIMENTO 4: Crescimento da Entrada (1k, 5k e 10k)");
         System.out.println("              Bateria: 1.000 buscas (800 existentes + 200 inexistentes)");
         System.out.println("========================================================================================");
+        System.out.println("Metricas Estruturais da Carga:");
+        System.out.printf("  %-26s %-10s %-10s %-10s%n", "Metrica", "N=1.000", "N=5.000", "N=10.000");
+        System.out.println("  ----------------------------------------------------------");
+        System.out.printf("  %-26s %-10.2f %-10.2f %-10.2f%n",
+                "Hash - Fator de Carga", r1k.fatorCargaHash, r5k.fatorCargaHash, r10k.fatorCargaHash);
+        System.out.printf("  %-26s %-10d %-10d %-10d%n",
+                "Hash - Colisoes", r1k.colisoesHash, r5k.colisoesHash, r10k.colisoesHash);
+        System.out.printf("  %-26s %-10d %-10d %-10d%n",
+                "Arvore BST - Altura", r1k.alturaBst, r5k.alturaBst, r10k.alturaBst);
+        System.out.printf("  %-26s %-10d %-10d %-10d%n",
+                "Arvore AVL - Altura", r1k.alturaAvl, r5k.alturaAvl, r10k.alturaAvl);
+        System.out.println("----------------------------------------------------------------------------------------");
         System.out.printf("%-14s %-32s   %-30s%n", "", "CUSTO MEDIO (visitas/inspecoes)", "PIOR CASO (maximo)");
         System.out.printf("%-14s %-10s %-10s %-10s   %-10s %-10s %-10s%n",
                 "Estrutura", "N=1.000", "N=5.000", "N=10.000", "N=1.000", "N=5.000", "N=10.000");
